@@ -1,0 +1,8 @@
+{
+  "appId": "com.lingua.app",
+  "appName": "Lingua",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}
