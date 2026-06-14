@@ -1,6 +1,6 @@
 const CACHE = "lingua-standalone-v1";
 const ASSETS = [
-  "/",
+  ".",
   "/index.html",
   "/style.css",
   "/app.js",
