@@ -1,6 +1,36 @@
-// ===== Lingua Standalone - Client-side Backend =====
+// ===== Lingua App - Frontend Logic =====
+var S = {
+  page: "search",
+  month: new Date(),
+  results: [],
+  favs: [],
+  groups: [],
+  studyQueue: [],
+  studyIndex: 0,
+  studyStats: { total: 0, passed: 0 },
+  studyRated: false,
+  currentWordId: null,
+  currentFavGroupId: null
+};
+
+function $(s) { return document.querySelector(s); }
+function $$(s) { return document.querySelectorAll(s); }
+
+function toast(msg) {
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.add("hidden"); }, 2500);
+}
+
+function esc(s) {
+  if (!s) return "";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
 
 
+// ===== API =====
 
 // --- IndexedDB Setup ---
 
@@ -587,6 +617,7 @@ async function initApp(onProgress) {
 // Expose for boot
 
 window.initStandalone = initApp;
+
 
 
 
